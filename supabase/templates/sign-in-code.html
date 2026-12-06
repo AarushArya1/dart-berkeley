@@ -1,0 +1,96 @@
+<!doctype html>
+<!--
+  Dart sign-in code email.
+
+  Paste this whole file into BOTH of these in Supabase (Authentication -> Emails):
+    - "Confirm sign up"  (sent to someone signing in for the first time)
+    - "Magic Link"       (sent to everyone after that)
+  Suggested subject for both:  {{ .Token }} is your Dart code
+
+  Built for email clients: tables and inline styles only, no web fonts and no
+  scripts. The logo loads from the live app ({{ .SiteURL }}/pwa-icon/192), so
+  Site URL in Authentication -> URL Configuration must be the real app URL.
+  If images are blocked, the "dart" wordmark next to it still shows.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="supported-color-schemes" content="light" />
+    <title>Your Dart code</title>
+  </head>
+  <body style="margin:0; padding:0; background-color:#f4fbe6; -webkit-text-size-adjust:100%;">
+    <!-- Inbox preview text: the code shows before the email is even opened. -->
+    <div style="display:none; max-height:0; overflow:hidden; opacity:0; color:transparent;">
+      Your Dart code is {{ .Token }}. Enter it in the app to sign in.
+      &#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;
+    </div>
+
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f4fbe6;">
+      <tr>
+        <td align="center" style="padding:40px 16px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:440px;">
+            <!-- Logo -->
+            <tr>
+              <td align="center" style="padding-bottom:20px;">
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                  <tr>
+                    <td style="padding-right:10px; vertical-align:middle;">
+                      <img src="{{ .SiteURL }}/pwa-icon/192" width="36" height="36" alt="" style="display:block; border:0; border-radius:10px;" />
+                    </td>
+                    <td style="vertical-align:middle; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size:26px; font-weight:800; letter-spacing:-0.5px; color:#16200d;">
+                      dart
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <!-- Card -->
+            <tr>
+              <td style="background-color:#ffffff; border:1px solid #e4ecd7; border-radius:24px; padding:36px 28px 32px; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+                <p style="margin:0; font-size:24px; line-height:30px; font-weight:800; letter-spacing:-0.4px; color:#16200d; text-align:center;">
+                  Here&rsquo;s your code
+                </p>
+                <p style="margin:8px 0 0; font-size:15px; line-height:22px; color:#66705c; text-align:center;">
+                  Enter it in Dart to verify your Berkeley email.
+                </p>
+
+                <!-- The code -->
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:28px;">
+                  <tr>
+                    <td align="center" style="background-color:#16200d; border-radius:18px; padding:22px 12px;">
+                      <span style="font-family:'SF Mono', SFMono-Regular, Menlo, Consolas, 'Courier New', monospace; font-size:38px; line-height:44px; font-weight:700; letter-spacing:10px; color:#bde76a; padding-left:10px;">{{ .Token }}</span>
+                    </td>
+                  </tr>
+                </table>
+
+                <p style="margin:16px 0 0; font-size:13px; line-height:19px; color:#66705c; text-align:center;">
+                  It expires in 1 hour and works once.
+                </p>
+
+                <!-- Trust note -->
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:28px;">
+                  <tr>
+                    <td style="background-color:#fbfef5; border:1px solid #e4ecd7; border-radius:14px; padding:14px 16px; font-size:13px; line-height:19px; color:#26400a;">
+                      <strong style="color:#16200d;">Didn&rsquo;t ask for this?</strong> You can ignore this email. Nobody can sign in as you without this code, and Dart will never ask you for it by text or DM.
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <!-- Footer -->
+            <tr>
+              <td align="center" style="padding:22px 12px 0; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size:12px; line-height:18px; color:#66705c;">
+                Sent to {{ .Email }}<br />
+                Dart &middot; Groceries and essentials, delivered by Berkeley students
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
