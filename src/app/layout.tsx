@@ -7,7 +7,7 @@ const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin
 
 export const metadata: Metadata = {
   title: "Dart",
-  description: "Post what you need. Students already heading to the store pick it up.",
+  description: "Post what you need. Students already headed to the store pick it up.",
   applicationName: "Dart",
   appleWebApp: { capable: true, title: "Dart", statusBarStyle: "default" },
   formatDetection: { telephone: false },
